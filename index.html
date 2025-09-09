@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Red Flags vs Green Flags</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #121212;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 0;
+            position: relative;
+        }
+
+        h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, #ff4444, #44ff44);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .section-nav {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .nav-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-btn:hover, .nav-btn.active {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-3px);
+        }
+
+        .table-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .flag-table {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 25px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .flag-table:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .table-header {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+            font-weight: bold;
+        }
+
+        .red-flag { color: #ff4444; }
+        .green-flag { color: #44ff44; }
+
+        .flag-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.03);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .flag-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .flag-item:hover::before {
+            left: 100%;
+        }
+
+        .flag-number {
+            font-weight: bold;
+            margin-right: 15px;
+            min-width: 30px;
+        }
+
+        .flag-text {
+            flex-grow: 1;
+            line-height: 1.4;
+        }
+
+        .flag-image {
+            width: 80px;
+            height: 80px;
+            border-radius: 10px;
+            object-fit: cover;
+            opacity: 0;
+            transition: all 0.5s ease;
+            filter: grayscale(100%);
+        }
+
+        .flag-item.clicked .flag-image {
+            opacity: 1;
+            filter: grayscale(0);
+        }
+
+        .story-section {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 40px;
+            backdrop-filter: blur(10px);
+            border-left: 4px solid #44ff44;
+        }
+
+        .story-title {
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            color: #44ff44;
+        }
+
+        .story-content {
+            line-height: 1.8;
+            font-style: italic;
+        }
+
+        .voice-control {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .voice-control:hover {
+            transform: scale(1.1);
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .glow-effect {
+            animation: glow 2s infinite alternate;
+        }
+
+        @keyframes glow {
+            from { box-shadow: 0 0 10px #44ff44; }
+            to { box-shadow: 0 0 20px #44ff44, 0 0 30px #44ff44; }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .table-container {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2em;
+            }
+            
+            .section-nav {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Red Flags vs Green Flags</h1>
+            <p>Understanding Relationship Dynamics</p>
+        </header>
+
+        <div class="section-nav">
+            <button class="nav-btn active" data-section="part1">Part 1</button>
+            <button class="nav-btn" data-section="part2">Part 2</button>
+            <button class="nav-btn" data-section="part3">Part 3</button>
+            <button class="nav-btn" data-section="part4">Part 4</button>
+            <button class="nav-btn" data-section="stories">Stories</button>
+        </div>
+
+        <!-- Part 1 -->
+        <div id="part1" class="table-container">
+            <div class="flag-table">
+                <div class="table-header red-flag">Red Flags (Maling Tao)</div>
+                <div class="flag-item" data-text="Being bipolar" data-image="https://picsum.photos/seed/bipolar/200/200.jpg">
+                    <span class="flag-number">1.</span>
+                    <span class="flag-text">Pagiging bipolar</span>
+                    <img src="https://picsum.photos/seed/bipolar/200/200.jpg" alt="Bipolar" class="flag-image">
+                </div>
+                <div class="flag-item" data-text="Identifying as bisexual, lesbian, or tomboy" data-image="https://picsum.photos/seed/lgbtq/200/200.jpg">
+                    <span class="flag-number">2.</span>
+                    <span class="flag-text">Bisexual/Lesbian/Tomboy</span>
+                    <img src="https://picsum.photos/seed/lgbtq/200/200.jpg" alt="LGBTQ+" class="flag-image">
+                </div>
+                <div class="flag-item" data-text="Not accepting apologies" data-image="https://picsum.photos/seed/sorry/200/200.jpg">
+                    <span class="flag-number">3.</span>
+                    <span class="flag-text">Hindi tanggap ng sorry</span>
+                    <img src="https://picsum.photos/seed/sorry/200/200.jpg" alt="Sorry" class="flag-image">
+                </div>
+                <div class="flag-item" data-text="Jealous and controlling" data-image="https://picsum.photos/seed/jealous/200/200.jpg">
+                    <span class="flag-number">4.</span>
+                    <span class="flag-text">Ayaw may iba (jealous)</span>
+                    <img src="https://picsum.photos/seed/jealous/200/200.jpg" alt="Jealous" class="flag-image">
+                </div>
+                <div class="flag-item" data-text="No commitment" data-image="https://picsum.photos/seed/commitment/200/200.jpg">
+                    <span class="flag-number">5.</span>
+                    <span class="flag-text">Walang komitment</span>
+                    <img src="https://picsum.photos/seed/commitment/200/200.jpg" alt="Commitment" class="flag-image">
+                </div>
+                <div class="flag-item" data-text="Moving on too quickly" data-image="https://picsum.photos/seed/moveon/200/200.jpg">
+                    <span class="flag-number">6.</span>
+                    <span class="flag-text">Maaga mag-move on</span>
+                    <img src="https://picsum.photos/seed/moveon/200/200.jpg" alt="Moving On" class="flag-image">
+                </div>
+                <div class="flag-item" data-text="Going back to ex" data-image="https://picsum.photos/seed/exback/200/200.jpg">
+                    <span class="flag-number">7.</span>
+                    <span class="flag-text">May ex na nakipagbalikan</span>
+                    <img src="https://picsum.photos/seed/exback/200/200.jpg" alt="Ex Back" class="flag-image">
+                </div>
+                <div class="flag-item" data-text="Adultery or concubinage" data-image="https://picsum.photos/seed/adultery/200/200.jpg">
+                    <span class="flag-number">8.</span>
+                    <span class="flag-text">Adultery/concubinage</span>
+                    <img src="https://picsum.photos/seed/adultery/200/200.jpg" alt="Adultery" class="flag-image">
+                </div>
+                <div class="flag-item" data-text="Not being loyal" data-image="https://picsum.photos/seed/unloyal/200/200.jpg">
+                    <span class="flag-number">9.</span>
+                    <span class="flag-text">Hindi loyal</span>
+                    <img src="https://picsum.photos/seed/unloyal/200/200.jpg" alt="Unloyal" class="flag-image">
+                </div>
+            </div>
+
+            <div class="flag-table">
+                <div class="table-header green-flag">Green Flags (Tamang Tao)</div>
+                <div class="flag-item" data-text="Not being bipolar" data-image="https://picsum.photos/seed/stable/200/200.jpg">
+                    <span class="flag-number">1.</span>
+                    <span class="flag-text">Hindi bipolar</span>
+                    <img src="https://picsum.photos/seed/stable/200/200.jpg" alt="Stable" class="flag-image">
+                </div>
+                <div class="flag-item" data-text="Making proper introductions" data-image="https://picsum.photos/seed/introduction/200/200.jpg">
+                    <span class="flag-number">2.</span>
+                    <span class="flag-text">Nagpapaalam/nagliligawan</span>
+                    <img src="https://picsum.photos/seed/introduction/200/200.jpg" alt="Introduction" class="flag-image">
+                </div>
+                <div class="flag-item" data-text="Accepting apologies" data-image="https://picsum.photos/seed/forgiveness/200/200.jpg">
+                    <span class="flag-number">3.</span>
+                    <span class="flag-text">Tanggap ng sorry</span>
+                    <img src="https://picsum.photos/seed/forgiveness/200/200.jpg" alt="Forgiveness" class="flag-image">
+                </div>
+                <div class="flag-item" data-text="No rebounds or past relationships" data-image="https://picsum.photos/seed/norebound/200/200.jpg">
+                    <span class="flag-number">4.</span>
+                    <span class="flag-text">Walang rebound/ex</span>
+                    <img src="https://picsum.photos/seed/norebound/200/200.jpg" alt="No Rebound" class="flag-image">
+                </div>
+                <div class="flag-item" data-text="Helping you out" data-image="https://picsum.photos/seed/helpful/200/200.jpg">
+                    <span class="flag-number">5.</span>
+                    <span class="flag-text">Tinutulungan ka</span>
+                    <img src="https://picsum.photos/seed/helpful/200/200.jpg" alt="Helpful" class="flag-image">
+                </div>
+                <div class="flag-item" data-text="Truly loves you" data-image="https://picsum.photos/seed/love/200/200.jpg">
+                    <span class="flag-number">6.</span>
+                    <span class="flag-text">Mahal ka</span>
+                    <img src="https://picsum.photos/seed/love/200/200.jpg" alt="Love" class="flag-image">
+                </div>
+                <div class="flag-item" data-text="Focused on commitment" data-image="https://picsum.photos/seed/committed/200/200.jpg">
+                    <span class="flag-number">7.</span>
+                    <span class="flag-text">Commitment-focused</span>
+                    <img src="https://picsum.photos/seed/committed/200/200.jpg" alt="Committed" class="flag-image">
+                </div>
+                <div class="flag-item" data-text="Not stuck on one person" data-image="https://picsum.photos/seed/openmind/200/200.jpg">
+                    <span class="flag-number">8.</span>
+                    <span class="flag-text">Hindi stick sa '1 is to 1'</span>
+                    <img src="https://picsum.photos/seed/openmind/200/200.jpg" alt="Open Mind" class="flag-image">
+                </div>
+            </div>
+        </div>
+
+        <!-- Part 2 -->
+        <div id="part2" class="table-container" style="display: none;">
+            <div class="flag-table">
+                <div class="table-header red-flag">Red Flags (Maling Tao)</div>
+                <div class="flag-item" data-text="Monogamy leading to bigamy" data-image="https://picsum.photos/seed/monogamy/200/200.jpg">
+                    <span class="flag-number">1.</span>
+                    <span class="flag-text">Monogamy → bigamy/adultery</span>
+                    <img src="https://picsum.photos/seed/monogamy/200/200.jpg" alt="Monogamy" class="flag-image">
+                </div>
+                <div class="flag-item" data-text="Easily breaks trust" data-image="https://picsum.photos/seed/distrust/200/200.jpg">
+                    <span class="flag-number">2.</span>
+                    <span class="flag-text">Madaling masira ang tiwala</span>
+                    <img src="https://picsum.photos/seed/distrust/200/200.jpg" alt="Distrust" class="flag-image">
+                </div>
+                <div class="flag-item" data-text="Selfish behavior" data-image="https://picsum.photos/seed/selfish/200/200.jpg">
+                    <span class="flag-number">3.</span>
+                    <span class="flag-text">Selfish (hindi ready pero may iba)</span>
+                    <img src="https://picsum.photos/seed/selfish/200/200.jpg" alt="Selfish" class="flag-image">
+                </div>
+                <div class="flag-item" data-text="Cheating with others" data-image="https://picsum.photos/seed/cheating/200/200.jpg">
+                    <span class="flag-number">4.</span>
+                    <span class="flag-text">Pinikot kasi may boyfriend na</span>
+                    <img src="https://picsum.photos/seed/cheating/200/200.jpg" alt="Cheating" class="flag-image">
+                </div>
+                <div class="flag-item" data-text="Ex got pregnant" data-image="https://picsum.photos/seed/pregnant/200/200.jpg">
+                    <span class="flag-number">5.</span>
+                    <span class="flag-text">Buntis sila ng ex ko</span>
+                    <img src="https://picsum.photos/seed/pregnant/200/200.jpg" alt="Pregnant" class="flag-image">
+                </div>
+                <div class="flag-item" data-text="Ex came back" data-image="https://picsum.photos/seed/exreturn/200/200.jpg">
+                    <span class="flag-number">6.</span>
+                    <span class="flag-text">Bumalik si ex</span>
+                    <img src="https://picsum.photos/seed/exreturn/200/200.jpg" alt="Ex Return" class="flag-image">
+                </div>
+                <div class="flag-item" data-text="Made me feel foolish" data-image="https://picsum.photos/seed/fool/200/200.jpg">
+                    <span class="flag-number">7.</span>
+                    <span class="flag-text">Ginawa akong tanga</span>
+                    <img src="https://picsum.photos/seed/fool/200/200.jpg" alt="Fool" class="flag-image">
+                </div>
+                <div class="flag-item" data-text="Betrayed my trust" data-image="https://picsum.photos/seed/betrayal/200/200.jpg">
+                    <span class="flag-number">8.</span>
+                    <span class="flag-text">Pinaiyak ko raw</span>
+                    <img src="https://picsum.photos/seed/betrayal/200/200.jpg" alt="Betrayal" class="flag-image">
+                </div>
+                <div class="flag-item" data-text="Blaming me" data-image="https://picsum.photos/seed/blame/200/200.jpg">
+                    <span class="flag-number">9.</span>
+                    <span class="flag-text">Kasalanan ko raw</span>
+                    <img src="https://picsum.photos/seed/blame/200/200.jpg" alt="Blame" class="flag-image">
+                </div>
+                <div class="flag-item" data-text="Jealous and possessive" data-image="https://picsum.photos/seed/possessive/200/200.jpg">
+                    <span class="flag-number">10.</span>
+                    <span class="flag-text">Nangabit kasi selosa</span>
+                    <img src="https://picsum.photos/seed/possessive/200/200.jpg" alt="Possessive" class="flag-image">
+                </div>
+                <div class="flag-item" data-text="Angry reactions" data-image="https://picsum.photos/seed/angry/200/200.jpg">
+                    <span class="flag-number">11.</span>
+                    <span class="flag-text">Galit</span>
+                    <img src="https://picsum.photos/seed/angry/200/200.jpg" alt="Angry" class="flag-image">
+                </div>
+                <div class="flag-item" data-text="Trust issues" data-image="https://picsum.photos/seed/trustissues/200/200.jpg">
+                    <span class="flag-number">12.</span>
+                    <span class="flag-text">Madali masira ang trust</span>
+                    <img src="https://picsum.photos/seed/trustissues/200/200.jpg" alt="Trust Issues" class="flag-image">
+                </div>
+                <div class="flag-item" data-text="Not ready but has someone else" data-image="https://picsum.photos/seed/notready/200/200.jpg">
+                    <span class="flag-number">13.</span>
+                    <span class="flag-text">Hindi sya ready pero may iba na</span>
+                    <img src="https://picsum.photos/seed/notready/200/200.jpg" alt="Not Ready" class="flag-image">
+                </div>
+                <div class="flag-item" data-text="Self-love instead of loving you" data-image="https://picsum.photos/seed/selflove/200/200.jpg">
+                    <span class="flag-number">14.</span>
+                    <span class="flag-text">Self love hindi ka nya mahal</span>
+                    <img src="https://picsum.photos/seed/selflove/200/200.jpg" alt="Self Love" class="flag-image">
+                </div>
+                <div class="flag-item" data-text="Only friends zone" data-image="https://picsum.photos/seed/friendzone/200/200.jpg">
+                    <span class="flag-number">15.</span>
+                    <span class="flag-text">Hanggang friendzones nalang sya</span>
+                    <img src="https://picsum.photos/seed/friendzone/200/200.jpg" alt="Friendzone" class="flag-image">
+                </div>
+                <div class="flag-item" data-text="Doesn't love me" data-image="https://picsum.photos/seed/unloved/200/200.jpg">
+                    <span class="flag-number">16.</span>
+                    <span class="flag-text">Hindi nya ako mahal, ayaw at gusto tapusin</span>
+                    <img src="https://picsum.photos/seed/unloved/200/200.jpg" alt="Unloved" class="flag-image">
+                </div>
+            </div>
+
+            <div class="flag-table">
+                <div class="table-header green-flag">Green Flags (Tamang Tao)</div>
+                <div class="flag-item" data-text="Polygamy as solution" data-image="https://picsum.photos/seed/polygamy/200/200.jpg">
+                    <span class="flag-number">1.</span>
+                    <span class="flag-text">Polygamy ('1-100 girlfriends')</span>
+                    <img src="https://picsum.photos/seed/polygamy/200/200.jpg" alt="Polygamy" class="flag-image">
+                </div>
+                <div class="flag-item" data-text="Open relationship" data-image="https://picsum.photos/seed/openrelationship/200/200.jpg">
+                    <span class="flag-number">2.</span>
+                    <span class="flag-text">Open relationship</span>
+                    <img src="https://picsum.photos/seed/openrelationship/200/200.jpg" alt="Open Relationship" class="flag-image">
+                </div>
+                <div class="flag-item" data-text="Moving on with new people" data-image="https://picsum.photos/seed/newstart/200/200.jpg">
+                    <span class="flag-number">3.</span>
+                    <span class="flag-text">Move on kapag may third party</span>
+                    <img src="https://picsum.photos/seed/newstart/200/200.jpg" alt="New Start" class="flag-image">
+                </div>
+            </div>
+        </div>
+
+        <!-- Stories Section -->
+        <div id="stories" class="table-container" style="display: none;">
+            <div class="story-section">
+                <h2 class="story-title">Kwentong Mag-ex After 10 Years</h2>
+                <div class="story-content">
+                    Alam mo ba kung bakit ayaw kong makipagkaibigan sa maraming babae may dahilan kung bakit pipikutin kita at hindi kita mahal!!!!<br><br>
+                    
+                    dahil nagcheat ka magcheat narin ako mahal ko sina third party polygamy!!!!<br><br>
+                    
+                    Maling Tao / Red Flags Part 1<br><br>
+                    
+                    1Selos nalang talaga.<br>
+                    2May kausap na iba umayaw na<br>
+                    3Hanggang kaibigan o tropa lang<br>
+                    4Hindi kinausap pero may pikot na<br>
+                    5May lamat kaya may boyfriends ang mga ex Gf's or ex girlfriends ko<br>
+                    6Iwan mo nayan ako nalang<br>
+                    7Iwan daw hanap ka ng iba<br>
+                    8Napikot kayo na ng mga exes ko<br>
+                    9Hindi natuto mangabit kasi sya nakipagbreak kasalanan nya nayun<br><br>
+                    
+                    Maling Tao / Red Flags Part 2<br><br>
+                    
+                    10Madali masira trust hanggang kaibigan lang hindi mga kausap<br>
+                    11Sisihin ang nakipagbreak<br>
+                    12Hindi nila ako mahal<br>
+                    13Ayoko ng monogamy gusto ko ng polygamy<br>
+                    14Puro move on at pinagpalit<br>
+                    15Nagsawa or casual short term commitment<br>
+                    16Nanlamig kaya ayaw ipagpatuloy<br>
+                    17Ayaw ka nya karelasyon kaya naghanap agadipinikot ka nya sila na ni ex iwan ako dyan!!!<br><br>
+                    
+                    Kwentong Mag-ex After 10 Years<br><br>
+                    
+                    Bakit hindi nako papayag sa monogamy at bigamy dahil adultery na ito sa panahon ngayon concubinage na dapat kami kasi tamang tao ito na mahirap hanapin!!! so payag nako sa 1-100 girlfriends POLYGAMY STATE OF VIEWS<br><br>
+                    
+                    Bakit gusto 1-100 girlfriends legal wives to polygamy para walang boyfriends at hindi ako mapikot baka mag-away kami!!!<br><br>
+                    
+                    Ang pinakaayaw kong marinig sa isang babae kapag nasa monogamy at bigamy ako ay natuto daw ako mangabit polygamy multiple spouses kamo lahat imbitado sa borth parties. Pero kung iba naiwan mangabit ka pa kasalanan mo nayun!!!<br><br>
+                    
+                    Kapag sinabi sakin nina ex at third party na mamili ka sa dalawa sino ba totoong mahal mo sa amin sya ba o ako?!! Ang sagot ko ewan ko sa inyo!!! kung selos kayo utak ang problema! Wag nyo ako ipikot at gawing tanga!!! Kung mahal nyo ako ex at third party. Matuto kayong magcommit dahil sa oras na nagkamali kayo ng trust! Bahala kayo sa buhay nyo kung break at hiwalayan ang usapan sayo nayun!!! Nakamove on nako dun pikot pala ha!!! Burado ka na mga ex kayo!!!
+                </div>
+            </div>
+        </div>
+
+        <!-- Part 3 -->
+        <div id="part3" class="table-container" style="display: none;">
+            <div class="flag-table">
+                <div class="table-header red-flag">Red Flags (Maling Tao)</div>
+                <div class="flag-item" data-text="Prefers monogamy" data-image="https://picsum.photos/seed/mono3/200/200.jpg">
+                    <span class="flag-number">1.</span>
+                    <span class="flag-text">Monogamy</span>
+                    <img src="https://picsum.photos/seed/mono3/200/200.jpg" alt="Monogamy" class="flag-image">
+                </div>
+                <div class="flag-item" data-text="Bigamy" data-image="https://picsum.photos/seed/bigamy3/200/200.jpg">
+                    <span class="flag-number">2.</span>
+                    <span class="flag-text">Bigamy = Hindi kita mahal katangahan</span>
+                    <img src="https://picsum.photos/seed/bigamy3/200/200.jpg" alt="Bigamy" class="flag-image">
+                </div>
+                <div class="flag-item" data-text="Destroys trust" data-image="https://picsum.photos/seed/trustdestroy/200/200.jpg">
+                    <span class="flag-number">3.</span>
+                    <span class="flag-text">Sirain ang trust nya</span>
+                    <img src="https://picsum.photos/seed/trustdestroy/200/200.jpg" alt="Trust Destroy" class="flag-image">
+                </div>
+                <div class="flag-item" data-text="Makes you feel foolish" data-image="https://picsum.photos/seed/foolish/200/200.jpg">
+                    <span class="flag-number">4.</span>
+                    <span class="flag-text">Gawing tanga ang 1 is to 1.</span>
+                    <img src="https://picsum.photos/seed/foolish/200/200.jpg" alt="Foolish" class="flag-image">
+                </div>
+                <div class="flag-item" data-text="Ex vs new with third party" data-image="https://picsum.photos/seed/exvsnew/200/200.jpg">
+                    <span class="flag-number">5.</span>
+                    <span class="flag-text">Ex vs bago may third party na ex ko hayop ka.</span>
+                    <img src="https://picsum.photos/seed/exvsnew/200/200.jpg" alt="Ex vs New" class="flag-image">
+                </div>
+                <div class="flag-item" data-text="Marriage ended in divorce" data-image="https://picsum.photos/seed/divorce/200/200.jpg">
+                    <span class="flag-number">6.</span>
+                    <span class="flag-text">67 years itch of marriage nauwi sa wala wag balikan ang ex mono at ex biga.</span>
+                    <img src="https://picsum.photos/seed/divorce/200/200.jpg" alt="Divorce" class="flag-image">
+                </div>
+                <div class="flag-item" data-text="Jealous search for others" data-image="https://picsum.photos/seed/jealoussearch/200/200.jpg">
+                    <span class="flag-number">7.</span>
+                    <span class="flag-text">Selos kamo hanap agad iba.</span>
+                    <img src="https://picsum.photos/seed/jealoussearch/200/200.jpg" alt="Jealous Search" class="flag-image">
+                </div>
+                <div class="flag-item" data-text="Leave ex find someone new" data-image="https://picsum.photos/seed/leaveex/200/200.jpg">
+                    <span class="flag-number">8.</span>
+                    <span class="flag-text">Iwan si ex hanap agad iba</span>
+                    <img src="https://picsum.photos/seed/leaveex/200/200.jpg" alt="Leave Ex" class="flag-image">
+                </div>
+                <div class="flag-item" data-text="Divorce papers" data-image="https://picsum.photos/seed/divorcepapers/200/200.jpg">
+                    <span class="flag-number">9.</span>
+                    <span class="flag-text">divorce sa monogamy.</span>
+                    <img src="https://picsum.photos/seed/divorcepapers/200/200.jpg" alt="Divorce Papers" class="flag-image">
+                </div>
+                <div class="flag-item" data-text="Annulment papers" data-image="https://picsum.photos/seed/annulment/200/200.jpg">
+                    <span class="flag-number">10.</span>
+                    <span class="flag-text">annulment papers sa bigamy.</span>
+                    <img src="https://picsum.photos/seed/annulment/200/200.jpg" alt="Annulment" class="flag-image">
+                </div>
+                <div class="flag-item" data-text="Third party involvement" data-image="https://picsum.photos/seed/thirdparty/200/200.jpg">
+                    <span class="flag-number">11.</span>
+                    <span class="flag-text">pinagkalat may third party nayan.</span>
+                    <img src="https://picsum.photos/seed/thirdparty/200/200.jpg" alt="Third Party" class="flag-image">
+                </div>
+                <div class="flag-item" data-text="Betrayed and exposed" data-image="https://picsum.photos/seed/busted/200/200.jpg">
+                    <span class="flag-number">12.</span>
+                    <span class="flag-text">binusted ka busted na kita.</span>
+                    <img src="https://picsum.photos/seed/busted/200/200.jpg" alt="Busted" class="flag-image">
+                </div>
+                <div class="flag-item" data-text="Genetic betrayal" data-image="https://picsum.photos/seed/genetic/200/200.jpg">
+                    <span class="flag-number">13.</span>
+                    <span class="flag-text">egg cell naging ex cell nina third party.</span>
+                    <img src="https://picsum.photos/seed/genetic/200/200.jpg" alt="Genetic" class="flag-image">
+                </div>
+                <div class="flag-item" data-text="Adultery choice" data-image="https://picsum.photos/seed/adulterychoice/200/200.jpg">
+                    <span class="flag-number">14.</span>
+                    <span class="flag-text">mangalunya ka choice mo yun DNA tayo kung ex tatay ako copy paste hindi na kita mahal.</span>
+                    <img src="https://picsum.photos/seed/adulterychoice/200/200.jpg" alt="Adultery Choice" class="flag-image">
+                </div>
+                <div class="flag-item" data-text="Void marriage" data-image="https://picsum.photos/seed/voidmarriage/200/200.jpg">
+                    <span class="flag-number">15.</span>
+                    <span class="flag-text">ayaw ko na ng kasal gusto ko void marriage kung hindi ka faithful ex kinasal kay third party move on ka na.</span>
+                    <img src="https://picsum.photos/seed/voidmarriage/200/200.jpg" alt="Void Marriage" class="flag-image">
+                </div>
+                <div class="flag-item" data-text="Can't move on" data-image="https://picsum.photos/seed/cantmoveon/200/200.jpg">
+                    <span class="flag-number">16.</span>
+                    <span class="flag-text">mas tanga si ex monogamy at ex bigamy hindi makamove on</span>
+                    <img src="https://picsum.photos/seed/cantmoveon/200/200.jpg" alt="Can't Move On" class="flag-image">
+                </div>
+            </div>
+
+            <div class="flag-table">
+                <div class="table-header green-flag">Green Flags (Tamang Tao)</div>
+                <div class="flag-item" data-text="Loves many people" data-image="https://picsum.photos/seed/manypeople/200/200.jpg">
+                    <span class="flag-number">1.</span>
+                    <span class="flag-text">Mahal ko sila huwag ka stick sa 1 is to 1 maiwan ang isa marami masaya.</span>
+                    <img src="https://picsum.photos/seed/manypeople/200/200.jpg" alt="Many People" class="flag-image">
+                </div>
+                <div class="flag-item" data-text="No blame game" data-image="https://picsum.photos/seed/noblame/200/200.jpg">
+                    <span class="flag-number">2.</span>
+                    <span class="flag-text">Kalokohan lahatin mo na kung mahal nila ako samahan mo sila kasi hindi sila tanga. kung may tanga sila yung nang-iwan yung mga bago walang kasalanan</span>
+                    <img src="https://picsum.photos/seed/noblame/200/200.jpg" alt="No Blame" class="flag-image">
+                </div>
+                <div class="flag-item" data-text="Full trust" data-image="https://picsum.photos/seed/fulltrust/200/200.jpg">
+                    <span class="flag-number">3.</span>
+                    <span class="flag-text">Maraming trust sa kabila kasi lahat loyal at imbitado sila sa party kapag sila nagshare ako rin pantay share feelings ko sa kanila.</span>
+                    <img src="https://picsum.photos/seed/fulltrust/200/200.jpg" alt="Full Trust" class="flag-image">
+                </div>
+                <div class="flag-item" data-text="No competition" data-image="https://picsum.photos/seed/nocompetition/200/200.jpg">
+                    <span class="flag-number">4.</span>
+                    <span class="flag-text">Walang kompetisyon at walang selosan lahat imbitado sa third party.</span>
+                    <img src="https://picsum.photos/seed/nocompetition/200/200.jpg" alt="No Competition" class="flag-image">
+                </div>
+                <div class="flag-item" data-text="Learn to share" data-image="https://picsum.photos/seed/share/200/200.jpg">
+                    <span class="flag-number">5.</span>
+                    <span class="flag-text">Matuto mangalahati sa bago para kapag natauhan si ex ang gusto ni third party iwan si ex marami pang bagong darating.</span>
+                    <img src="https://picsum.photos/seed/share/200/200.jpg" alt="Share" class="flag-image">
+                </div>
+                <div class="flag-item" data-text="Multiple relationships" data-image="https://picsum.photos/seed/multi/200/200.jpg">
+                    <span class="flag-number">6.</span>
+                    <span class="flag-text">Bagong taon bagong ex sa loob ng 10 years 3,650 na mga karelasyon ko kasama na 90 jowas in 3 month rule pati si polygamy, third party, third wheel, rebound, concubinage.</span>
+                    <img src="https://picsum.photos/seed/multi/200/200.jpg" alt="Multiple Relationships" class="flag-image">
+                </div>
+                <div class="flag-item" data-text="Focus on new relationships" data-image="https://picsum.photos/seed/focusnew/200/200.jpg">
+                    <span class="flag-number">7.</span>
+                    <span class="flag-text">Kapag sya nakipagbreak makikipagbalikan ako sa polygamy doon masaya kasi marami sa 1 is to 1 iwan si ex focus sa mga bago.</span>
+                    <img src="https://picsum.photos/seed/focusnew/200/200.jpg" alt="Focus New" class="flag-image">
+                </div>
+                <div class="flag-item" data-text="Love everyone" data-image="https://picsum.photos/seed/loveall/200/200.jpg">
+                    <span class="flag-number">8.</span>
+                    <span class="flag-text">Mahalin silang lahat polygamy rebound edi ok para wasakin feelings nina ex sa trash can</span>
+                    <img src="https://picsum.photos/seed/loveall/200/200.jpg" alt="Love All" class="flag-image">
+                </div>
+                <div class="flag-item" data-text="Open relationship" data-image="https://picsum.photos/seed/openrel/200/200.jpg">
+                    <span class="flag-number">9.</span>
+                    <span class="flag-text">Kung adultery sina ex monogamy, ex bigamy open relationship tayo para sa close relationship utak problema polygamy na tayo masaya kasi past ex marami pa naman dyan e</span>
+                    <img src="https://picsum.photos/seed/openrel/200/200.jpg" alt="Open Relationship" class="flag-image">
+                </div>
+                <div class="flag-item" data-text="Not exclusive" data-image="https://picsum.photos/seed/notexclusive/200/200.jpg">
+                    <span class="flag-number">10.</span>
+                    <span class="flag-text">Anong mahal kita kasi hindi makamove on mahal ko sila kaya huwag kang duwaw.</span>
+                    <img src="https://picsum.photos/seed/notexclusive/200/200.jpg" alt="Not Exclusive" class="flag-image">
+                </div>
+                <div class="flag-item" data-text="No secrets" data-image="https://picsum.photos/seed/nosecrets/200/200.jpg">
+                    <span class="flag-number">11.</span>
+                    <span class="flag-text">busted and isa lang focus na tayo sa lahat polygamy era panalo.</span>
+                    <img src="https://picsum.photos/seed/nosecrets/200/200.jpg" alt="No Secrets" class="flag-image">
+                </div>
+                <div class="flag-item" data-text="Consent-based" data-image="https://picsum.photos/seed/consent/200/200.jpg">
+                    <span class="flag-number">12.</span>
+                    <span class="flag-text">Away pala edi mahal ko sila kung sira trust hirap ibalik lokohan tayo lahat imbitado may consent walang pandaraya</span>
+                    <img src="https://picsum.photos/seed/consent/200/200.jpg" alt="Consent" class="flag-image">
+                </div>
+                <div class="flag-item" data-text="Open relationship" data-image="https://picsum.photos/seed/openrel2/200/200.jpg">
+                    <span class="flag-number">13.</span>
+                    <span class="flag-text">Open relationship</span>
+                    <img src="https://picsum.photos/seed/openrel2/200/200.jpg" alt="Open Relationship" class="flag-image">
+                </div>
+                <div class="flag-item" data-text="Moved on" data-image="https://picsum.photos/seed/movedon/200/200.jpg">
+                    <span class="flag-number">14.</span>
+                    <span class="flag-text">Nakamove on hindi kita mahal sa isa gusto ko marami para akin wala silang third party</span>
+                    <img src="https://picsum.photos/seed/movedon/200/200.jpg" alt="Moved On" class="flag-image">
+                </div>
+                <div class="flag-item" data-text="Multiple partners" data-image="https://picsum.photos/seed/multiple/200/200.jpg">
+                    <span class="flag-number">15.</span>
+                    <span class="flag-text">Kasi kapag umikot ka sa isa katangahan uulitin nya lang yun hindi makamove on</span>
+                    <img src="https://picsum.photos/seed/multiple/200/200.jpg" alt="Multiple Partners" class="flag-image">
+                </div>
+                <div class="flag-item" data-text="Equal sharing" data-image="https://picsum.photos/seed/equal/200/200.jpg">
+                    <span class="flag-number">16.</span>
+                    <span class="flag-text">50/50 nalang kapag sya nakipagbreak at sya babalik wag na balikan mahal ko sila kaya yung 1 is to 1 iwan nayan pangit yun e</span>
+                    <img src="https://picsum.photos/seed/equal/200/200.jpg" alt="Equal Sharing" class="flag-image">
+                </div>
+            </div>
+        </div>
+
+        <!-- Part 4 -->
+        <div id="part4" class="table-container" style="display: none;">
+            <div class="flag-table">
+                <div class="table-header red-flag">Red Flags (Maling Tao)</div>
+                <div class="flag-item" data-text="Monogamy preference" data-image="https://picsum.photos/seed/mono4/200/200.jpg">
+                    <span class="flag-number">1.</span>
+                    <span class="flag-text">Monogamy</span>
+                    <img src="https://picsum.photos/seed/mono4/200/200.jpg" alt="Monogamy" class="flag-image">
+                </div>
+                <div class="flag-item" data-text="Bigamy" data-image="https://picsum.photos/seed/bigamy4/200/200.jpg">
+                    <span class="flag-number">2.</span>
+                    <span class="flag-text">Bigamy = Hindi kita mahal katangahan</span>
+                    <img src="https://picsum.photos/seed/bigamy4/200/200.jpg" alt="Bigamy" class="flag-image">
+                </div>
+                <div class="flag-item" data-text="One-to-one rejection" data-image="https://picsum.photos/seed/rejection/200/200.jpg">
+                    <span class="flag-number">3.</span>
+                    <span class="flag-text">1 is to 1 Trust = Rejection</span>
+                    <img src="https://picsum.photos/seed/rejection/200/200.jpg" alt="Rejection" class="flag-image">
+                </div>
+                <div class="flag-item" data-text="Exclusive only" data-image="https://picsum.photos/seed/exclusive/200/200.jpg">
+                    <span class="flag-number">4.</span>
+                    <span class="flag-text">Ayaw sa isa lang wala ng iba</span>
+                    <img src="https://picsum.photos/seed/exclusive/200/200.jpg" alt="Exclusive" class="flag-image">
+                </div>
+                <div class="flag-item" data-text="Marriage failure" data-image="https://picsum.photos/seed/marriagefail/200/200.jpg">
+                    <span class="flag-number">5.</span>
+                    <span class="flag-text">Marriage nauwi sa divorce</span>
+                    <img src="https://picsum.photos/seed/marriagefail/200/200.jpg" alt="Marriage Fail" class="flag-image">
+                </div>
+                <div class="flag-item" data-text="Annulment" data-image="https://picsum.photos/seed/annulment2/200/200.jpg">
+                    <span class="flag-number">6.</span>
+                    <span class="flag-text">Annulment for bigamy</span>
+                    <img src="https://picsum.photos/seed/annulment2/200/200.jpg" alt="Annulment" class="flag-image">
+                </div>
+                <div class="flag-item" data-text="Adultery" data-image="https://picsum.photos/seed/adultery2/200/200.jpg">
+                    <span class="flag-number">7.</span>
+                    <span class="flag-text">Adultery</span>
+                    <img src="https://picsum.photos/seed/adultery2/200/200.jpg" alt="Adultery" class="flag-image">
+                </div>
+                <div class="flag-item" data-text="Ex girlfriend" data-image="https://picsum.photos/seed/exgf/200/200.jpg">
+                    <span class="flag-number">8.</span>
+                    <span class="flag-text">Ex girlfriend</span>
+                    <img src="https://picsum.photos/seed/exgf/200/200.jpg" alt="Ex Girlfriend" class="flag-image">
+                </div>
+                <div class="flag-item" data-text="Not loved" data-image="https://picsum.photos/seed/notloved/200/200.jpg">
+                    <span class="flag-number">9.</span>
+                    <span class="flag-text">Hindi kita mahal isa lang</span>
+                    <img src="https://picsum.photos/seed/notloved/200/200.jpg" alt="Not Loved" class="flag-image">
+                </div>
+                <div class="flag-item" data-text="Third party involvement" data-image="https://picsum.photos/seed/thirdparty2/200/200.jpg">
+                    <span class="flag-number">10.</span>
+                    <span class="flag-text">Mahal kita tanga may third party nayan</span>
+                    <img src="https://picsum.photos/seed/thirdparty2/200/200.jpg" alt="Third Party" class="flag-image">
+                </div>
+                <div class="flag-item" data-text="Ex married third party" data-image="https://picsum.photos/seed/exmarried/200/200.jpg">
+                    <span class="flag-number">11.</span>
+                    <span class="flag-text">Ex kinasal kay third party</span>
+                    <img src="https://picsum.photos/seed/exmarried/200/200.jpg" alt="Ex Married" class="flag-image">
+                </div>
+                <div class="flag-item" data-text="Close relationship" data-image="https://picsum.photos/seed/close/200/200.jpg">
+                    <span class="flag-number">12.</span>
+                    <span class="flag-text">Close relationship</span>
+                    <img src="https://picsum.photos/seed/close/200/200.jpg" alt="Close Relationship" class="flag-image">
+                </div>
+                <div class="flag-item" data-text="Can't move on" data-image="https://picsum.photos/seed/cantmoveon2/200/200.jpg">
+                    <span class="flag-number">13.</span>
+                    <span class="flag-text">Hindi makamove on sa isa lang</span>
+                    <img src="https://picsum.photos/seed/cantmoveon2/200/200.jpg" alt="Can't Move On" class="flag-image">
+                </div>
+                <div class="flag-item" data-text="Break with third party" data-image="https://picsum.photos/seed/breakthird/200/200.jpg">
+                    <span class="flag-number">14.</span>
+                    <span class="flag-text">Nakipagbreak, iniwan may third party nayan</span>
+                    <img src="https://picsum.photos/seed/breakthird/200/200.jpg" alt="Break With Third Party" class="flag-image">
+                </div>
+                <div class="flag-item" data-text="Wasted life" data-image="https://picsum.photos/seed/wasted/200/200.jpg">
+                    <span class="flag-number">15.</span>
+                    <span class="flag-text">Sayang buhay kung ikot isa lang</span>
+                    <img src="https://picsum.photos/seed/wasted/200/200.jpg" alt="Wasted Life" class="flag-image">
+                </div>
+                <div class="flag-item" data-text="Short-term commitment" data-image="https://picsum.photos/seed/shortterm/200/200.jpg">
+                    <span class="flag-number">16.</span>
+                    <span class="flag-text">1-1 Wag mo bigay lahat wasak ka hindi mo alam kung kelan tatagal ang relasyon sa isang ikot lang</span>
+                    <img src="https://picsum.photos/seed/shortterm/200/200.jpg" alt="Short Term" class="flag-image">
+                </div>
+            </div>
+
+            <div class="flag-table">
+                <div class="table-header green-flag">Green Flags (Tamang Tao)</div>
+                <div class="flag-item" data-text="Polygamy" data-image="https://picsum.photos/seed/polygamy2/200/200.jpg">
+                    <span class="flag-number">1.</span>
+                    <span class="flag-text">Polygamy</span>
+                    <img src="https://picsum.photos/seed/polygamy2/200/200.jpg" alt="Polygamy" class="flag-image">
+                </div>
+                <div class="flag-item" data-text="Non-monogamy" data-image="https://picsum.photos/seed/nonmono/200/200.jpg">
+                    <span class="flag-number">2.</span>
+                    <span class="flag-text">Non-monogamy</span>
+                    <img src="https://picsum.photos/seed/nonmono/200/200.jpg" alt="Non-monogamy" class="flag-image">
+                </div>
+                <div class="flag-item" data-text="One-to-many trust" data-image="https://picsum.photos/seed/onetomany/200/200.jpg">
+                    <span class="flag-number">3.</span>
+                    <span class="flag-text">1 is to many buo ang trust sa lahat kapag may naiwan may natitira</span>
+                    <img src="https://picsum.photos/seed/onetomany/200/200.jpg" alt="One to Many" class="flag-image">
+                </div>
+                <div class="flag-item" data-text="Exclusive to all" data-image="https://picsum.photos/seed/allinclusive/200/200.jpg">
+                    <span class="flag-number">4.</span>
+                    <span class="flag-text">Hindi aayaw sila ay akin wala ng ibang hahati kundi akin lahat ang pagmamahal ko sa kanila</span>
+                    <img src="https://picsum.photos/seed/allinclusive/200/200.jpg" alt="All Inclusive" class="flag-image">
+                </div>
+                <div class="flag-item" data-text="Stop the nonsense of marriage" data-image="https://picsum.photos/seed/nomarriage/200/200.jpg">
+                    <span class="flag-number">5.</span>
+                    <span class="flag-text">Itigil ang kalokohan ng kasal lahat imbitado sa party</span>
+                    <img src="https://picsum.photos/seed/nomarriage/200/200.jpg" alt="No Marriage" class="flag-image">
+                </div>
+                <div class="flag-item" data-text="Relationship reset" data-image="https://picsum.photos/seed/reset/200/200.jpg">
+                    <span class="flag-number">6.</span>
+                    <span class="flag-text">Kapag naulit ang hiwalayan mangangaliwa ako sa ayaw at gusto nila may iba pa naman dyan</span>
+                    <img src="https://picsum.photos/seed/reset/200/200.jpg" alt="Reset" class="flag-image">
+                </div>
+                <div class="flag-item" data-text="Concubinage" data-image="https://picsum.photos/seed/concubinage/200/200.jpg">
+                    <span class="flag-number">7.</span>
+                    <span class="flag-text">Concubinage</span>
+                    <img src="https://picsum.photos/seed/concubinage/200/200.jpg" alt="Concubinage" class="flag-image">
+                </div>
+                <div class="flag-item" data-text="Many chicks" data-image="https://picsum.photos/seed/manychicks/200/200.jpg">
+                    <span class="flag-number">8.</span>
+                    <span class="flag-text">Maraming chiks kaya maraming mga karelasyon kasi maraming cards, slots punta ka sa casino pick ko royal characters sila nayun</span>
+                    <img src="https://picsum.photos/seed/manychicks/200/200.jpg" alt="Many Chicks" class="flag-image">
+                </div>
+                <div class="flag-item" data-text="Broad compatibility" data-image="https://picsum.photos/seed/broadcompat/200/200.jpg">
+                    <span class="flag-number">9.</span>
+                    <span class="flag-text">Hindi sapat ang isa lang gusto ko malawakang dami tirahin natin utak para kapag compatible saka lang mag-aaminan ng totoong nararamdaman</span>
+                    <img src="https://picsum.photos/seed/broadcompat/200/200.jpg" alt="Broad Compatibility" class="flag-image">
+                </div>
+                <div class="flag-item" data-text="Don't look back" data-image="https://picsum.photos/seed/nolookback/200/200.jpg">
+                    <span class="flag-number">10.</span>
+                    <span class="flag-text">Wag na balikan ang nakaraan kung sya nagtapos hanap nalang ako ng marami may mas better sa sila kaysa sa isa lang</span>
+                    <img src="https://picsum.photos/seed/nolookback/200/200.jpg" alt="No Look Back" class="flag-image">
+                </div>
+                <div class="flag-item" data-text="Open relationship" data-image="https://picsum.photos/seed/openrel3/200/200.jpg">
+                    <span class="flag-number">11.</span>
+                    <span class="flag-text">Open relationship</span>
+                    <img src="https://picsum.photos/seed/openrel3/200/200.jpg" alt="Open Relationship" class="flag-image">
+                </div>
+                <div class="flag-item" data-text="Destroy feelings" data-image="https://picsum.photos/seed/destroyfeelings/200/200.jpg">
+                    <span class="flag-number">12.</span>
+                    <span class="flag-text">Walang forever sa friendzones may third party nayan</span>
+                    <img src="https://picsum.photos/seed/destroyfeelings/200/200.jpg" alt="Destroy Feelings" class="flag-image">
+                </div>
+                <div class="flag-item" data-text="Polygamy state" data-image="https://picsum.photos/seed/polygamystate/200/200.jpg">
+                    <span class="flag-number">13.</span>
+                    <span class="flag-text">Kung adultery sina ex monogamy, ex bigamy open relationship tayo para sa close relationship utak problema polygamy na tayo masaya kasi past ex marami pa naman dyan e</span>
+                    <img src="https://picsum.photos/seed/polygamystate/200/200.jpg" alt="Polygamy State" class="flag-image">
+                </div>
+                <div class="flag-item" data-text="Not exclusive" data-image="https://picsum.photos/seed/notexclusive2/200/200.jpg">
+                    <span class="flag-number">14.</span>
+                    <span class="flag-text">Hindi kita mahal impierno kasi mahal ko sila mapapatawad ko sila kasi langit yung pagmamahal nila sakin lahat ng yan hindi sa piling ng iba</span>
+                    <img src="https://picsum.photos/seed/notexclusive2/200/200.jpg" alt="Not Exclusive" class="flag-image">
+                </div>
+                <div class="flag-item" data-text="Multiple partners" data-image="https://picsum.photos/seed/multiples/200/200.jpg">
+                    <span class="flag-number">15.</span>
+                    <span class="flag-text">50/50 nalang kapag sya nakipagbreak at sya babalik wag na balikan mahal ko sila kaya yung 1 is to 1 iwan nayan pangit yun e</span>
+                    <img src="https://picsum.photos/seed/multiples/200/200.jpg" alt="Multiples" class="flag-image">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="voice-control" title="Activate Voice Narration">
+        🎤
+    </div>
+
+    <script>
+        // Navigation functionality
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remove active class from all buttons
+                document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+                // Add active class to clicked button
+                btn.classList.add('active');
+                
+                // Hide all sections
+                document.querySelectorAll('.table-container').forEach(container => {
+                    container.style.display = 'none';
+                });
+                
+                // Show selected section
+                const sectionId = btn.getAttribute('data-section');
+                if (sectionId && document.getElementById(sectionId)) {
+                    document.getElementById(sectionId).style.display = 'grid';
+                }
+            });
+        });
+
+        // Flag item interaction
+        document.querySelectorAll('.flag-item').forEach(item => {
+            item.addEventListener('click', () => {
+                const image = item.querySelector('.flag-image');
+                const text = item.getAttribute('data-text');
+                
+                // Toggle image visibility with effect
+                if (image.style.opacity === '1') {
+                    image.style.opacity = '0';
+                    image.style.filter = 'grayscale(100%)';
+                    item.classList.remove('clicked');
+                } else {
+                    image.style.opacity = '1';
+                    image.style.filter = 'grayscale(0)';
+                    item.classList.add('clicked');
+                    
+                    // Apply visual effects
+                    item.style.transform = 'scale(1.02)';
+                    setTimeout(() => {
+                        item.style.transform = 'scale(1)';
+                    }, 200);
+                    
+                    // Voice narration
+                    speakText(text);
+                }
+            });
+        });
+
+        // Voice control functionality
+        const voiceControl = document.querySelector('.voice-control');
+        let isVoiceActive = false;
+
+        voiceControl.addEventListener('click', () => {
+            isVoiceActive = !isVoiceActive;
+            if (isVoiceActive) {
+                voiceControl.style.backgroundColor = '#44ff44';
+                voiceControl.style.boxShadow = '0 0 20px #44ff44';
+            } else {
+                voiceControl.style.backgroundColor = 'rgba(255, 255, 255, 0.1)';
+                voiceControl.style.boxShadow = 'none';
+            }
+        });
+
+        // Text-to-speech function
+        function speakText(text) {
+            if (!isVoiceActive) return;
+            
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'tl-PH'; // Tagalog language
+            utterance.rate = 0.8;
+            utterance.pitch = 1.2;
+            
+            speechSynthesis.speak(utterance);
+        }
+
+        // Initialize with first section visible
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelector('[data-section="part1"]').style.display = 'grid';
+        });
+    </script>
+</body>
+</html>
